@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ma Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        z-index: 2;
+        position: relative;
+        width: 350px;
+    }
+
+    h1 {
+        color: #ff4d6d;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    #no {
+        background: #999;
+        color: white;
+        position: relative;
+    }
+
+    /* PAGE SECRÈTE */
+    #secret {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        text-align: center;
+        padding-top: 80px;
+        z-index: 1;
+    }
+
+    #secret h2 {
+        font-size: 40px;
+        margin-bottom: 20px;
+    }
+
+    #secret p {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    #qrcode {
+        width: 200px;
+        height: 200px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    /* COEURS */
+    .heart {
+        position: absolute;
+        top: -20px;
+        font-size: 24px;
+        animation: fall linear forwards;
+        opacity: 0.9;
+        z-index: 999;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="card">
+    <h1>veux-tu être mon Elisabeth ? 💘</h1>
+
+    <button id="yes">Oui ❤️</button>
+    <button id="no">Non 💔</button>
+</div>
+
+<!-- PAGE SECRÈTE -->
+<div id="secret">
+    <h2>Tu as tellement fais le bon choix ❤️</h2>
+    <p>
+        Imagine tu avais refusé 🥰<br>
+        Moi chic comme ça là<br>
+        💖
+    </p>
+    <!-- QR Code -->
+    <img id="qrcode" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TON_SITE_ICI" alt="QR Code Valentine">
+    <p>Scanne-moi 📱💘</p>
+</div>
+
+<!-- MUSIQUE -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.getElementById("card");
+    const secret = document.getElementById("secret");
+    const music = document.getElementById("music");
+
+    const noMessages = [
+        "Tu es sûre que tu ne veux pas ? 😢",
+        "Réfléchis encore 🥺",
+        "Essaie encore 😭",
+        "Allez… dis oui 😏",
+        "Tu me brises le cœur 💔"
+    ];
+
+    let clickCount = 0;
+    let yesScale = 1;
+    let noScale = 1;
+
+    // Clic sur NON
+    noBtn.addEventListener("click", () => {
+        if(clickCount < noMessages.length) {
+            noBtn.innerText = noMessages[clickCount];
+
+            // Rapetisse le Non
+            noScale = Math.max(0.3, noScale - 0.1);
+            noBtn.style.transform = `scale(${noScale})`;
+
+            // Agrandit le Oui
+            yesScale = Math.min(3.0, yesScale + 0.15);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            clickCount++;
+        }
+    });
+
+    // Survol Oui
+    yesBtn.addEventListener("mouseover", () => {
+        yesBtn.innerText = "Oui ❤️";
+    });
+
+    // Clique Oui → page secrète
+    yesBtn.addEventListener("click", () => {
+        card.style.display = "none";
+        secret.style.display = "block";
+        startHearts();
+        music.play();
+    });
+
+    // Pluie de cœurs
+    function startHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+            secret.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }, 200);
+    }
+</script>
+
+</body>
+</html>
